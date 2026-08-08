@@ -1,0 +1,65 @@
+class Project extends hxp.Project {
+	override function new() {
+		super();
+
+		app.title = "Brenninho's Shop";
+		app.file = "BrenninhosShop";
+		app.packageName = "com.brenninho.shop";
+		app.version = "0.1.0";
+		app.company = "Brenninho";
+
+		window.width = 1280;
+		window.height = 720;
+		window.fps = 60;
+		window.background = 0x1a1a1a;
+		window.resizable = true;
+		window.vsync = false;
+
+		if (target == MOBILE) {
+			window.orientation = PORTRAIT;
+			window.fullscreen = true;
+		}
+
+		source.push("source");
+
+		haxelibs.push(new Haxelib("lime"));
+		haxelibs.push(new Haxelib("openfl"));
+		haxelibs.push(new Haxelib("flixel"));
+		haxelibs.push(new Haxelib("flixel-addons"));
+		haxelibs.push(new Haxelib("flixel-ui"));
+		haxelibs.push(new Haxelib("hxp"));
+
+		if (target == CPP) {
+			haxelibs.push(new Haxelib("hxcpp"));
+		}
+
+		if (target != HTML5) {
+			assets.push(new Asset("assets/images", "images"));
+		}
+
+		assets.push(new Asset("assets/data", "data"));
+		assets.push(new Asset("assets/fonts", "fonts"));
+
+		icons.push(new Icon("assets/images/icon.png"));
+
+		buildDirectory = "export";
+
+		if (target == MOBILE) {
+			defines.set("FLX_NO_MOUSE", "");
+			defines.set("FLX_NO_KEYBOARD", "");
+		} else {
+			defines.set("FLX_NO_TOUCH", "");
+		}
+
+		if (target == ANDROID) {
+			android.installLocation = "preferExternal";
+			android.permissions.push("android.permission.INTERNET");
+			android.minSdkVersion = 21;
+			android.targetSdkVersion = 33;
+		}
+
+		if (target == IOS) {
+			ios.deployment = "12.0";
+		}
+	}
+}
