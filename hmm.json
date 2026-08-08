@@ -24,6 +24,16 @@
 			"name": "flixel-ui",
 			"type": "haxelib",
 			"version": "2.6.4"
+		},
+		{
+			"name": "hxcpp",
+			"type": "haxelib",
+			"version": "4.3.2"
+		},
+		{
+			"name": "hxp",
+			"type": "haxelib",
+			"version": "1.3.1"
 		}
 	]
 }
