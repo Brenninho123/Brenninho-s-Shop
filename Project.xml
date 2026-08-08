@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+
+	<app title="Brenninho's Shop" file="BrenninhosShop" package="com.brenninho.shop" version="0.1.0" company="Brenninho" />
+
+	<window width="1280" height="720" fps="60" background="#1a1a1a" resizable="true" vsync="false" />
+	<window if="mobile" orientation="portrait" fullscreen="true" />
+
+	<source path="source" />
+
+	<haxelib name="lime" />
+	<haxelib name="openfl" />
+	<haxelib name="flixel" />
+	<haxelib name="flixel-addons" />
+	<haxelib name="flixel-ui" />
+
+	<assets path="assets/images" rename="images" if="!web" />
+	<assets path="assets/data" rename="data" />
+	<assets path="assets/fonts" rename="fonts" />
+
+	<icon path="assets/images/icon.png" />
+
+	<set name="BUILD_DIR" value="export" />
+
+	<define name="FLX_NO_MOUSE" if="mobile" />
+	<define name="FLX_NO_KEYBOARD" if="mobile" />
+	<define name="FLX_NO_TOUCH" if="!mobile" />
+
+	<target id="android">
+		<config:android install-location="preferExternal" />
+		<config:android permissions="android.permission.INTERNET" />
+		<config:android minimum-sdk-version="21" />
+		<config:android target-sdk-version="33" />
+	</target>
+
+	<target id="ios">
+		<config:ios deployment="12.0" />
+	</target>
+
+</project>
